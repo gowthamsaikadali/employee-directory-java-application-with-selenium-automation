@@ -16,25 +16,19 @@
 </head>
 <body>
     <h1>Employee Directory</h1>
-
     <div>
         <input type="text" id="employeeName" placeholder="Enter employee name" />
         <button id="addBtn" onclick="addEmployee()">Add Employee</button>
     </div>
     <div id="message"></div>
-
     <h2>Employee List</h2>
     <ul id="employeeList">
         <li th:each="emp : ${employees}" th:text="${emp.name}"></li>
     </ul>
-
     <script>
         function addEmployee() {
             const name = document.getElementById('employeeName').value.trim();
-            if (!name) {
-                alert('Please enter a name');
-                return;
-            }
+            if (!name) { alert('Please enter a name'); return; }
             fetch('/employees', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -42,7 +36,6 @@
             })
             .then(res => res.json())
             .then(emp => {
-                // Add to list dynamically
                 const li = document.createElement('li');
                 li.textContent = emp.name;
                 document.getElementById('employeeList').appendChild(li);
@@ -52,8 +45,6 @@
             })
             .catch(err => alert('Error: ' + err));
         }
-
-        // Allow Enter key
         document.getElementById('employeeName').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') addEmployee();
         });
